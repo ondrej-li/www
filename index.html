@@ -1,310 +1,1095 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ondralinek.cz — Backend &amp; Security Engineering</title>
-  <meta name="description" content="Ondřej Línek — Senior Backend &amp; Security Engineer. Go backend services, PostgreSQL schema architecture, applied cryptography, and self-hosted Linux infrastructure.">
-  <link rel="canonical" href="https://me.ondralinek.cz/">
-  <link rel="icon" href="images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="css/spec.css">
+  <meta charset="utf-8" />
+  <title>Ondra Linek - Forward Deployed Engineer</title>
+  <meta name="description"
+    content="Ondra Linek — forward deployed engineer. Product ownership, delivery management and hands-on engineering with Go, SQL, cloud and LLM agents." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://me.ondralinek.cz/" />
+  <link rel="shortcut icon" href="images/favicon.png" title="Favicon" />
+
+  <!-- Importing Styles -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet">
+  <link rel="stylesheet" id="theme" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script>
+    // Resolve the colour mode before the first paint: an explicit choice wins,
+    // otherwise follow the operating system. Without JavaScript the page stays
+    // on the light theme.
+    (function () {
+      var KEY = 'ondralinek-mode';
+      var root = document.documentElement;
+
+      function stored() {
+        try {
+          var value = window.localStorage.getItem(KEY);
+          return value === 'dark' || value === 'light' ? value : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', stored() || (prefersDark ? 'dark' : 'light'));
+
+      if (!window.matchMedia) return;
+      var query = window.matchMedia('(prefers-color-scheme: dark)');
+      var follow = function (event) {
+        if (stored()) return;
+        root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+      };
+      if (query.addEventListener) query.addEventListener('change', follow);
+      else if (query.addListener) query.addListener(follow);
+    })();
+  </script>
 </head>
+
+
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="telemetry-bar" role="region" aria-label="System telemetry">
-    <div class="spec-container telemetry-bar__inner">
-      <div class="telemetry-bar__group">
-        <span>SYSTEM: <span class="telemetry-bar__strong">ONDRALINEK.CZ</span> // STATUS: <span class="telemetry-bar__strong">OPERATIONAL</span> // COFFEE: <span class="telemetry-bar__strong">NOMINAL</span></span>
-        <span class="status-dot" aria-hidden="true"></span>
-      </div>
-      <div class="telemetry-bar__group">
-        <span>TZ: CET // BUILD: STATIC-SPEC</span>
-      </div>
-      <div class="telemetry-bar__group">
-        <span>REV: 2026.12 // SEC: TLS 1.3</span>
-      </div>
+
+  <!-- Options -->
+  <div class="options closed" id="options">
+
+    <span class="pe-7s-settings pe-2x icon" id="toggle_options"></span>
+
+    <div class="colors">
+      <p class="lead text-center">Mode</p>
+      <ul class="modes list-style-none">
+        <li data-mode="auto">Auto</li>
+        <li data-mode="light">Light</li>
+        <li data-mode="dark">Dark</li>
+      </ul>
+
+      <p class="lead text-center">Colour theme</p>
+      <ul class="color-pallete list-style-none">
+        <li data-color="red" class="red clearfix">
+          <span class="primary-light"></span>
+          <span class="primary"></span>
+          <span class="primary-dark"></span>
+        </li>
+        <li data-color="blue" class="blue clearfix">
+          <span class="primary-light"></span>
+          <span class="primary"></span>
+          <span class="primary-dark"></span>
+        </li>
+        <li data-color="green" class="green clearfix">
+          <span class="primary-light"></span>
+          <span class="primary"></span>
+          <span class="primary-dark"></span>
+        </li>
+        <li data-color="purple" class="purple clearfix">
+          <span class="primary-light"></span>
+          <span class="primary"></span>
+          <span class="primary-dark"></span>
+        </li>
+      </ul>
     </div>
+
   </div>
+
+
+  <!-- Site Header -->
   <header class="site-header">
-    <div class="spec-container site-header__inner">
-      <a class="site-brand" href="index.html">
-        <span class="site-brand__title"><strong>ONDRALINEK.CZ</strong><span class="site-brand__sep">//</span>ENGINEERING &amp; INFRASTRUCTURE</span>
-        <span class="site-brand__sub">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <circle cx="6" cy="6" r="3.5" stroke="currentColor" stroke-width="1"/>
-            <line x1="6" y1="0.5" x2="6" y2="3" stroke="currentColor" stroke-width="1"/>
-            <line x1="6" y1="9" x2="6" y2="11.5" stroke="currentColor" stroke-width="1"/>
-            <line x1="0.5" y1="6" x2="3" y2="6" stroke="currentColor" stroke-width="1"/>
-            <line x1="9" y1="6" x2="11.5" y2="6" stroke="currentColor" stroke-width="1"/>
-          </svg>
-          <span>49°13&#x27;N, 15°52&#x27;E // CZECH REPUBLIC</span>
-        </span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="site-nav__link" href="index.html" aria-current="page">[01 // INDEX]</a>
-        <a class="site-nav__link" href="index.html#directory">[02 // PROJECTS]</a>
-        <a class="site-nav__link" href="index.html#infrastructure">[03 // INFRASTRUCTURE]</a>
-        <a class="site-nav__link" href="dossier.html">[04 // DOSSIER]</a>
-      </nav>
+    <div class="container-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 push-md-4">
+
+            <div class="avatar">
+              <div class="image-wrapper">
+                <img src="images/me-scaled.jpeg" alt="Ondra Linek">
+              </div>
+            </div>
+
+            <div class="info-wrapper">
+              <div class="info text-center text-upper">
+                <p class="lead name">Ondra</p>
+                <p class="lead surname">Linek</p>
+              </div>
+
+              <ul class="jobs list-style-none text-center text-upper">
+
+                <li>Forward Deployed Engineer</li>
+
+                <li>Product Owner · Development Manager</li>
+
+                <li>Occasional Coder · Agent Herder</li>
+
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </div>
   </header>
-  <main id="main-content" class="spec-main">
-    <div class="spec-container">
-      <!-- C. Asymmetric Hero Section (60% / 40% Split) -->
-      <section class="spec-frame" aria-labelledby="hero-heading">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <span class="hero-copy__tick hero-copy__tick--tl" aria-hidden="true"></span>
-            <span class="hero-copy__tick hero-copy__tick--tr" aria-hidden="true"></span>
-            <span class="hero-copy__tick hero-copy__tick--bl" aria-hidden="true"></span>
-            <span class="hero-copy__tick hero-copy__tick--br" aria-hidden="true"></span>
-            <h1 id="hero-heading" class="hero-title">Backend &amp; Security Engineering — Built for longevity, not hype cycles.</h1>
-            <p class="hero-summary">
-              Nearly 30 years of production systems engineering across banking, cloud infrastructure, and cybersecurity — working where product ownership, delivery, and code meet.
-            </p>
-            <p class="hero-summary">
-              Specializing in Go backend services, PostgreSQL schema architecture, applied cryptography, and resilient self-hosted Linux infrastructure.
-            </p>
+
+
+  <!-- Section Quote -->
+  <section class="section-quote section">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-10 push-md-1">
+          <blockquote class="lead">
+            "It's not safe to hope for the best without preparing for the worst!"
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Section About -->
+  <section class="section-about section">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">A bit about myself</h2>
+            </header>
+
           </div>
+        </div>
+      </div>
+    </div>
 
-          <aside class="hero-schematic" aria-label="System topology and component deployment">
-            <div class="hero-schematic__header">SYS.01 // SYSTEM TOPOLOGY &amp; COMPONENT DEPLOYMENT</div>
-            <div class="hero-schematic__canvas">
-              <svg class="hero-schematic__svg" viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="schematic-title schematic-desc">
-                <title id="schematic-title">System Topology &amp; Component Deployment</title>
-                <desc id="schematic-desc">Architecture schematic showing Network Edge with TLS 1.3 feeding Go API and Web Services, connected to PostgreSQL and SQLite Storage and Passkeys and PGP Identity.</desc>
-                <defs>
-                  <marker id="arrow-spec" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#14171A"/>
-                  </marker>
-                  <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#25548A"/>
-                  </marker>
-                </defs>
+    <div class="container">
+      <div class="row section-description">
+        <div class="col-md-12">
+          <p>I am a forward deployed engineer — the person who works where the product, the delivery and the code meet.
+            Nearly 30 years of professional experience across banking, financial services, cloud infrastructure and
+            cybersecurity, most recently embedded with product teams shipping internal platforms.</p>
+          <p>In practice that is three jobs at once: owning the product conversation (what we build, why, and in which
+            order), running delivery (planning, priorities, technical direction, keeping the team moving), and staying
+            hands-on enough to prototype, review and ship — Go backends, SQL, cloud infrastructure and LLM agents that
+            take repetitive work off the team.</p>
+          <p>Systems go from idea to production and stay mine afterwards: architecture, implementation, operation and
+            the decisions in between. In the age of LLMs and agents, writing code is the easy part — knowing what to
+            build, keeping it correct and standing behind it is the job.</p>
+          <p>Eligible to work and live in all EU/EEA countries.</p>
+        </div>
+      </div>
+    </div>
 
-                <!-- Blueprint Registration Grid -->
-                <g stroke="#E6E8E4" stroke-width="0.75">
-                  <line x1="20" y1="20" x2="420" y2="20"/>
-                  <line x1="20" y1="70" x2="420" y2="70"/>
-                  <line x1="20" y1="125" x2="420" y2="125"/>
-                  <line x1="20" y1="180" x2="420" y2="180"/>
-                  <line x1="20" y1="230" x2="420" y2="230"/>
-                  <line x1="20" y1="20" x2="20" y2="230"/>
-                  <line x1="120" y1="20" x2="120" y2="230"/>
-                  <line x1="220" y1="20" x2="220" y2="230"/>
-                  <line x1="320" y1="20" x2="320" y2="230"/>
-                  <line x1="420" y1="20" x2="420" y2="230"/>
+  </section>
+
+
+  <!-- Section Services -->
+  <section class="section-services section section-focus">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Services</h2>
+            </header>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row section-description">
+        <div class="col-md-12 text-center">
+          <p>One role, three sides of it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row services">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="service-box text-center">
+            <span class="icon-box">
+              <span class="pe-7s-edit"></span>
+              <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px" y="0px" viewBox="0 -10 300 320" xml:space="preserve">
+                <g>
+                  <polygon points="22.3,223.7 22.3,76.3 150,2.5 277.7,76.3 277.7,223.7 150,297.5 	" />
+                  <path d="M150,4.8l125.7,72.6v145.2L150,295.2L24.3,222.6V77.4L150,4.8 M150,0.2L20.3,75.1v149.8L150,299.8l129.7-74.9V75.1L150,0.2
+              		L150,0.2z" />
                 </g>
-
-                <!-- Corner Registration Ticks -->
-                <g stroke="#C8CCC7" stroke-width="1" fill="none">
-                  <path d="M 12 20 L 12 12 L 20 12"/>
-                  <path d="M 420 12 L 428 12 L 428 20"/>
-                  <path d="M 12 230 L 12 238 L 20 238"/>
-                  <path d="M 420 238 L 428 238 L 428 230"/>
-                </g>
-
-                <!-- Connection Lines -->
-                <!-- Edge -> API -->
-                <line x1="118" y1="125" x2="152" y2="125" stroke="#14171A" stroke-width="1" marker-end="url(#arrow-spec)"/>
-                <!-- API -> Storage (top right) -->
-                <path d="M 268 106 L 288 106 L 288 64 L 306 64" fill="none" stroke="#14171A" stroke-width="1" marker-end="url(#arrow-spec)"/>
-                <!-- API -> Identity (bottom right) -->
-                <path d="M 268 144 L 288 144 L 288 186 L 306 186" fill="none" stroke="#25548A" stroke-width="1" marker-end="url(#arrow-accent)"/>
-                <!-- Storage <-> Identity dashed verification -->
-                <line x1="366" y1="98" x2="366" y2="150" stroke="#525860" stroke-width="1" stroke-dasharray="3 3" marker-start="url(#arrow-spec)" marker-end="url(#arrow-spec)"/>
-
-                <!-- Node 1: Network Edge -->
-                <g transform="translate(22, 89)">
-                  <rect x="0" y="0" width="96" height="72" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
-                  <rect x="0" y="0" width="96" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
-                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">01 // EDGE</text>
-                  <!-- Minimal network glyph -->
-                  <circle cx="24" cy="36" r="3" fill="none" stroke="#25548A" stroke-width="1"/>
-                  <circle cx="48" cy="36" r="3" fill="none" stroke="#14171A" stroke-width="1"/>
-                  <circle cx="72" cy="36" r="3" fill="none" stroke="#14171A" stroke-width="1"/>
-                  <line x1="27" y1="36" x2="45" y2="36" stroke="#14171A" stroke-width="1"/>
-                  <line x1="51" y1="36" x2="69" y2="36" stroke="#14171A" stroke-width="1"/>
-                  <text x="48" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">NETWORK EDGE</text>
-                  <text x="48" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#25548A">TLS 1.3 • NGINX</text>
-                </g>
-
-                <!-- Node 2: API / Web Services -->
-                <g transform="translate(154, 83)">
-                  <rect x="0" y="0" width="114" height="84" fill="#FFFFFF" stroke="#14171A" stroke-width="1"/>
-                  <rect x="0" y="0" width="114" height="18" fill="#DCE7F3" stroke="#14171A" stroke-width="1"/>
-                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#1E4D7B">02 // RUNTIME</text>
-                  <!-- Server rack bars -->
-                  <rect x="18" y="27" width="78" height="10" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
-                  <circle cx="88" cy="32" r="1.8" fill="#22A06B"/>
-                  <line x1="24" y1="32" x2="54" y2="32" stroke="#525860" stroke-width="1"/>
-                  <rect x="18" y="40" width="78" height="10" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
-                  <circle cx="88" cy="45" r="1.8" fill="#25548A"/>
-                  <line x1="24" y1="45" x2="62" y2="45" stroke="#525860" stroke-width="1"/>
-                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">API / WEB SERVICES</text>
-                  <text x="57" y="76" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#525860">GO • STATIC / HTTP2</text>
-                </g>
-
-                <!-- Node 3: Storage -->
-                <g transform="translate(308, 28)">
-                  <rect x="0" y="0" width="114" height="70" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
-                  <rect x="0" y="0" width="114" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
-                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">03 // STORAGE</text>
-                  <!-- Cylinder icon -->
-                  <ellipse cx="57" cy="27" rx="14" ry="4" fill="#FFFFFF" stroke="#14171A" stroke-width="1"/>
-                  <path d="M 43 27 L 43 39 A 14 4 0 0 0 71 39 L 71 27" fill="none" stroke="#14171A" stroke-width="1"/>
-                  <path d="M 43 33 A 14 4 0 0 0 71 33" fill="none" stroke="#525860" stroke-width="0.8"/>
-                  <text x="57" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">STORAGE</text>
-                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#525860">POSTGRESQL / SQLITE</text>
-                </g>
-
-                <!-- Node 4: Identity -->
-                <g transform="translate(308, 152)">
-                  <rect x="0" y="0" width="114" height="70" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
-                  <rect x="0" y="0" width="114" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
-                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">04 // IDENTITY</text>
-                  <!-- Shield / Lock icon -->
-                  <rect x="50" y="29" width="14" height="11" fill="#FFFFFF" stroke="#25548A" stroke-width="1"/>
-                  <path d="M 53 29 L 53 26 A 4 4 0 0 1 61 26 L 61 29" fill="none" stroke="#25548A" stroke-width="1"/>
-                  <circle cx="57" cy="34.5" r="1.2" fill="#25548A"/>
-                  <text x="57" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">IDENTITY</text>
-                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#25548A">PASSKEYS / PGP</text>
-                </g>
-
-                <!-- Telemetry Annotation -->
-                <text x="22" y="220" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7" fill="#525860">FIG. 01 — ZERO-DEPENDENCY EDGE TOPOLOGY</text>
               </svg>
+            </span>
+            <h3>Product Ownership</h3>
+            <p>Working with the people who actually have the problem: scope, priorities, roadmap and the trade-offs
+              that decide what ships.</p>
+            <hr class="underline">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="service-box text-center">
+            <span class="icon-box">
+              <span class="pe-7s-network"></span>
+              <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px" y="0px" viewBox="0 -10 300 320" xml:space="preserve">
+                <g>
+                  <polygon points="22.3,223.7 22.3,76.3 150,2.5 277.7,76.3 277.7,223.7 150,297.5 	" />
+                  <path d="M150,4.8l125.7,72.6v145.2L150,295.2L24.3,222.6V77.4L150,4.8 M150,0.2L20.3,75.1v149.8L150,299.8l129.7-74.9V75.1L150,0.2
+              		L150,0.2z" />
+                </g>
+              </svg>
+            </span>
+            <h3>Delivery &amp; Engineering Management</h3>
+            <p>Running the build: sequencing, technical direction, reviews, unblocking people and the coordination
+              that keeps a team moving.</p>
+            <hr class="underline">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="service-box text-center">
+            <span class="icon-box">
+              <span class="pe-7s-tools"></span>
+              <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                x="0px" y="0px" viewBox="0 -10 300 320" xml:space="preserve">
+                <g>
+                  <polygon points="22.3,223.7 22.3,76.3 150,2.5 277.7,76.3 277.7,223.7 150,297.5 	" />
+                  <path d="M150,4.8l125.7,72.6v145.2L150,295.2L24.3,222.6V77.4L150,4.8 M150,0.2L20.3,75.1v149.8L150,299.8l129.7-74.9V75.1L150,0.2
+              		L150,0.2z" />
+                </g>
+              </svg>
+            </span>
+            <h3>Hands-on Engineering &amp; Agents</h3>
+            <p>Still writing code: Go backends, SQL, cloud infrastructure and Kubernetes, plus LLM agents and
+              automation that remove repetitive work from the team.</p>
+            <hr class="underline">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- Skills Services -->
+  <section class="section-skills section section-focus">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Skills</h2>
+            </header>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row section-description">
+        <div class="col-md-12 text-center">
+          <p>Over the course of nearly 30 years, has worked with many languages, tools, and technologies. The following
+            is a list of those in active use today.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container apps">
+      <div class="row">
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="90">
+              <span class="percent">90%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
             </div>
-            <div class="hero-schematic__caption">ARCH: LINUX / ARM64 • GO • POSTGRESQL • TLS 1.3</div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- D. Inline Interactive Command Bar -->
-      <section class="console-section" aria-label="Interactive command bar">
-        <form id="console-form" class="console-bar" autocomplete="off">
-          <label for="console-input" class="console-bar__prompt">
-            <span class="console-bar__bracket">[ &gt; ]</span>
-            <span>ondra@ondralinek.cz:~$</span>
-          </label>
-          <input
-            id="console-input"
-            class="console-bar__input"
-            type="text"
-            aria-label="Command prompt"
-            placeholder="help  [Press / to query or click a pill]"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false">
-          <div class="console-bar__pills" aria-label="Quick commands">
-            <button type="button" class="console-pill" data-cmd="whoami">&bull; whoami</button>
-            <button type="button" class="console-pill" data-cmd="pgp --fingerprint">&bull; pgp --fingerprint</button>
-            <button type="button" class="console-pill" data-cmd="status --all">&bull; status --all</button>
-            <button type="button" class="console-pill" data-cmd="cv --summary">&bull; cv --summary</button>
+            <span class="company">Google Inc.</span>
+            <span class="name">Cloud</span>
           </div>
-        </form>
 
-        <div id="console-output" class="console-output" role="log" aria-live="polite" hidden>
-          <div class="console-output__header">
-            <span>OUTPUT // [ESC or 'clear' to dismiss]</span>
-            <button type="button" id="console-dismiss" class="console-output__dismiss">[ DISMISS ]</button>
-          </div>
-          <div id="console-log" class="console-output__body"></div>
         </div>
 
-        <noscript>
-          <p class="console-noscript">Interactive command bar requires JavaScript. All directory links, specifications, and the engineering dossier below render natively without scripts.</p>
-        </noscript>
-      </section>
+        <div class="col-lg-3 col-md-6 text-center">
 
-      <!-- E. Directory Table -->
-      <section id="directory" class="spec-section" aria-labelledby="directory-heading">
-        <div class="spec-section__bar">
-          <span id="directory-heading">DIRECTORY // REGISTERED SERVICES &amp; SITES</span>
-          <span class="spec-section__bar-meta">[REV 2026.12]</span>
-        </div>
-        <table class="directory-table">
-          <thead>
-            <tr>
-              <th scope="col">REF</th>
-              <th scope="col">RESOURCE / DOMAIN</th>
-              <th scope="col">STATUS</th>
-              <th scope="col">CORE STACK / TAGS</th>
-              <th scope="col">DESCRIPTION</th>
-              <th scope="col">LINK</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-ref" data-label="REF">01</td>
-              <td class="col-domain" data-label="RESOURCE / DOMAIN">ai.ondralinek.cz</td>
-              <td class="col-status" data-label="STATUS"><span class="status-pill status-pill--active">[ ACTIVE ]</span></td>
-              <td class="col-stack" data-label="CORE STACK / TAGS">Go • LLM Integration • Systems Analysis</td>
-              <td class="col-desc" data-label="DESCRIPTION">Technical essays, architecture reviews, and engineering analysis of AI in software development.</td>
-              <td class="col-link" data-label="LINK"><a class="action-link" href="https://ai.ondralinek.cz/" rel="noopener noreferrer">[ VISIT SITE <svg class="icon-ext" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> ]</a></td>
-            </tr>
-            <tr>
-              <td class="col-ref" data-label="REF">02</td>
-              <td class="col-domain" data-label="RESOURCE / DOMAIN">kcna.ondralinek.cz</td>
-              <td class="col-status" data-label="STATUS"><span class="status-pill status-pill--archival">[ ARCHIVAL ]</span></td>
-              <td class="col-stack" data-label="CORE STACK / TAGS">DPRK Research • Primary Sources</td>
-              <td class="col-desc" data-label="DESCRIPTION">Long-term independent research, factual analysis, and historical propaganda archive.</td>
-              <td class="col-link" data-label="LINK"><a class="action-link" href="https://kcna.ondralinek.cz/" rel="noopener noreferrer">[ VISIT SITE <svg class="icon-ext" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> ]</a></td>
-            </tr>
-            <tr>
-              <td class="col-ref" data-label="REF">03</td>
-              <td class="col-domain" data-label="RESOURCE / DOMAIN">dp.ondralinek.cz</td>
-              <td class="col-status" data-label="STATUS"><span class="status-pill status-pill--active">[ OPERATIONAL ]</span></td>
-              <td class="col-stack" data-label="CORE STACK / TAGS">DropPulse • Go • OAuth2 • VPS Monitor</td>
-              <td class="col-desc" data-label="DESCRIPTION">Automated notification engine and monitoring system for ticket releases and venue events.</td>
-              <td class="col-link" data-label="LINK"><a class="action-link" href="https://dp.ondralinek.cz/" rel="noopener noreferrer">[ VISIT SITE <svg class="icon-ext" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> ]</a></td>
-            </tr>
-            <tr>
-              <td class="col-ref" data-label="REF">04</td>
-              <td class="col-domain" data-label="RESOURCE / DOMAIN">CV &amp; Consulting</td>
-              <td class="col-status" data-label="STATUS"><span class="status-pill status-pill--available">[ AVAILABLE ]</span></td>
-              <td class="col-stack" data-label="CORE STACK / TAGS">Senior Go • PostgreSQL • Security</td>
-              <td class="col-desc" data-label="DESCRIPTION">Professional engineering CV, consulting terms, cryptography, and contract engagements.</td>
-              <td class="col-link" data-label="LINK"><a class="action-link" href="dossier.html">[ VIEW DOSSIER <svg class="icon-ext" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> ]</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+          <div class="progress-donut">
+            <span class="circle" data-pct="90">
+              <span class="percent">90%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
 
-      <!-- F. Infrastructure Specifications & Compliance (2x2 Grid) -->
-      <section id="infrastructure" class="spec-section" aria-labelledby="infra-heading">
-        <div class="spec-section__bar">
-          <span id="infra-heading">INFRASTRUCTURE SPECIFICATIONS &amp; COMPLIANCE</span>
-          <span class="spec-section__bar-meta">[SPEC-02]</span>
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Docker Inc.</span>
+            <span class="name">Docker</span>
+          </div>
+
         </div>
-        <div class="spec-grid-2x2">
-          <div class="spec-cell">
-            <h3 class="spec-cell__heading">01 // HOSTING &amp; PLATFORM</h3>
-            <p class="spec-cell__body">Dedicated ARM64 VPS / Hetzner Cloud / Debian Linux / Containers &amp; Bare Metal</p>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="75">
+              <span class="percent">75%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Apache Foundation</span>
+            <span class="name">Kafka</span>
           </div>
-          <div class="spec-cell">
-            <h3 class="spec-cell__heading">02 // CRYPTO &amp; SECURITY</h3>
-            <p class="spec-cell__body">TLS 1.3 / Hybrid Post-Quantum Key Exchange / Ed25519 / Passkey Auth</p>
-          </div>
-          <div class="spec-cell">
-            <h3 class="spec-cell__heading">03 // ENGINEERING ETHOS</h3>
-            <p class="spec-cell__body">Zero external bloat, self-contained native utilities, deterministic architecture</p>
-          </div>
-          <div class="spec-cell">
-            <h3 class="spec-cell__heading">04 // IDENTITY &amp; ACCESS</h3>
-            <p class="spec-cell__body">Ondřej Línek // Contact: me@ondralinek.cz // PGP: AC80 B594 7028 B7E2</p>
-          </div>
+
         </div>
-      </section>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="90">
+              <span class="percent">90%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Linux Foundation</span>
+            <span class="name">Kubernetes</span>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="65">
+              <span class="percent">65%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Google Inc.</span>
+            <span class="name">gRPC</span>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="80">
+              <span class="percent">80%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">PostgreSQL Global Development Group</span>
+            <span class="name">PostgreSQL</span>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="95">
+              <span class="percent">95%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Microsoft</span>
+            <span class="name">Visual Studio Code</span>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 text-center">
+
+          <div class="progress-donut">
+            <span class="circle" data-pct="80">
+              <span class="percent">80%</span>
+              <svg id="svg" width="200" height="200" viewPort="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                <circle class="back" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"
+                  stroke-dashoffset="0"></circle>
+                <circle class="front" id="bar" r="90" cx="100" cy="100" fill="transparent" stroke-dasharray="565.48"></circle>
+              </svg>
+            </span>
+
+            <div class="donut-chart chart">
+              <div class="slice one"></div>
+              <div class="slice two"></div>
+              <div class="chart-center">
+                <span></span>
+              </div>
+            </div>
+            <span class="company">Software Freedom Conservancy</span>
+            <span class="name">Git</span>
+          </div>
+
+        </div>
+
+      </div>
     </div>
-  </main>
+
+    <div class="container languages">
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">Go</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 90%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">SQL</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 90%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">JavaScript</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 75%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">Python</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 75%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">Linux scripting</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 75%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">Java</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 70%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">Groovy</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 65%"></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="row progress-bar">
+        <div class="col-lg-3">HTML</div>
+        <div class="col-lg-9">
+          <span class="bar">
+            <span class="bar-percent" style="width: 60%"></span>
+          </span>
+        </div>
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Section Experience -->
+  <section class="section-experience section section-focus">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Experience</h2>
+            </header>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row section-description">
+        <div class="col-md-12 text-center">
+          <p>Over the course of a career spanning nearly three decades, has participated in numerous projects across
+            several companies and corporations. The following is an incomplete timeline of major engagements.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <div class="row node-box">
+        <div class="col-lg-12 text-center">
+          <span class="text">Next<br />Challenge</span>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>January</small> 2023 <small>- present</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Exaforce</span>
+            <p class="description">Forward deployed engineer for internal platform tooling — product ownership, delivery
+              and hands-on Go development across user management, onboarding, the support module, bespoke ETL,
+              automation and agents.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>September</small> 2021 <small>- 2023</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">F5 (formerly Volterra)</span>
+            <p class="description">Golang developer, internal tooling and support subsystems - onboarding, billing, user management, and support ticket system.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>March</small> 2019 <small>- 2021</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Volterra</span>
+            <p class="description">Golang developer, internal platform tooling - onboarding, billing, user management, and support ticket system.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>August</small> 2016 <small>- 2018</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">O2 Czech Republic</span>
+            <p class="description">Backend developer of the O2 Smartbox ADSL router and IoT gateway.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>September</small> 2014 <small>- 2016</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Zajezdy.cz</span>
+            <p class="description">Full stack developer, customer facing travel portal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>February</small> 2014 <small>- 2014</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Besedo</span>
+            <p class="description">Full stack developer, online content moderation provider.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>September</small> 2006 <small>- 2014</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Motability Operations</span>
+            <p class="description">Full stack developer, vehicle/scooter leasing company for people with disabilities.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row node-box">
+        <div class="col-lg-5">
+          <span class="time">
+            <span class="year"><small>September</small> 2001 <small>- 2006</small></span>
+          </span>
+        </div>
+        <div class="col-lg-2">
+          <div class="node">
+            <div class="circle">
+              <span class="pe-7s-star"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="info">
+            <span class="title">Logos</span>
+            <p class="description">Full stack developer, banking and telco IT development outsourcing.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Section Projects -->
+  <section class="section-projects section section-focus">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Projects</h2>
+            </header>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <div class="row section-description">
+        <div class="col-md-12">
+          <section style="margin-bottom: 50px"><b>Internal platform tooling and automation</b><i class="offset-1">2023 - present</i><b
+              class="offset-1">Exaforce</b><br />
+
+            <b>Description</b>: Developing internal platform subsystems for a cybersecurity startup.<br />
+            <b>Role</b>: Owning scope, priorities and delivery for internal platform subsystems — and building them:
+            user management, onboarding flows, a support module, bespoke ETL pipelines and automation agents, all
+            implemented in Go.<br />
+            <b>Main achievement</b>: Designed and delivered a flexible automation framework with intelligent agents
+            that streamlined repetitive operational workflows across the organization.<br />
+            <b>Technologies</b>: Go, PostgreSQL, gRPC, REST, Docker, Kubernetes.
+          </section>
+          <section style="margin-bottom: 50px"><b>Internal tooling and support subsystems</b><i class="offset-1">2021 - 2023</i><b
+              class="offset-1">F5 (formerly Volterra)</b><br />
+
+            <b>Description</b>: Continued development of internal platform tooling following the acquisition of
+            Volterra by F5.<br />
+            <b>Role</b>: Maintained and extended the onboarding, billing, user management, and support ticket
+            systems originally built at Volterra, adapting them to F5's enterprise requirements.<br />
+            <b>Main achievement</b>: Successfully integrated Volterra's internal tooling with F5's existing
+            infrastructure while ensuring zero disruption to ongoing operations.<br />
+            <b>Technologies</b>: Go, PostgreSQL, gRPC, REST, Docker, Kubernetes.
+          </section>
+          <section style="margin-bottom: 50px"><b>Internal platform tooling</b><i class="offset-1">2019 - 2021</i><b
+              class="offset-1">Volterra</b><br />
+
+            <b>Description</b>: Built internal platform subsystems for a cloud-native networking and security startup.<br />
+            <b>Role</b>: Designed and implemented onboarding, billing, user management, and support ticket systems
+            from the ground up using Go.<br />
+            <b>Main achievement</b>: Delivered a complete suite of internal tooling that supported the company's
+            rapid growth from early-stage startup through to acquisition by F5.<br />
+            <b>Technologies</b>: Go, PostgreSQL, gRPC, REST, Docker, Kubernetes.
+          </section>
+          <section style="margin-bottom: 50px"><b>IoT platform backend development</b><i class="offset-1">2016 - 2018</i><b
+              class="offset-1">O2.cz</b><br />
+
+            <b>Description</b>: Contracting for one of the largest Czech mobile operators.<br />
+            <b>Role</b>: Developed the backend of a consumer IoT stack. All applications were built as greenfield
+            projects in Go, with unit and integration tests, and were fully dockerized. Application integration was
+            handled via gRPC messaging (bespoke in-house solution). Applications compiled in under a second,
+            including the full unit test suite, with startup times well under a second and a memory footprint of
+            approximately 10 MB per application.<br />
+            <b>Main achievement</b>: As the first developer on the solution, was responsible for the full application
+            landscape setup - from installation and configuration of application servers (15 development servers),
+            through setting up CI, Docker (including registry), nginx, firewalls, and TLS (including implementing
+            a certificate authority in Go). Later successfully migrated the entire solution onto Google Cloud's
+            Kubernetes cluster.<br />
+            <b>Technologies</b>: Go (approximately 100,000 LoC), Groovy and Python for occasional scripting, gRPC
+            for remote procedure calls, REST services (definitions in Swagger) for mobile application
+            interoperability, PostgreSQL as database storage, Cassandra/BigTable as big data storage, Firebase for
+            real-time mobile app updates and push notifications (FCM), Kubernetes/Docker and Ansible for runtime
+            isolation and resource management.
+          </section>
+          <section style="margin-bottom: 50px"><b>Tour operator website remake</b><i class="offset-1">2014 - 2016</i><b
+              class="offset-1">Zájezdy.cz</b><br />
+            <b>Description</b>: Contract to build a new website for the company Zájezdy.cz. The website allowed
+            customers to find package holidays and place orders. Orders and CRM were handled by other bespoke
+            systems.<br />
+            <b>Role</b>: The website comprised several key components running on the Grails framework. Responsibilities
+            included implementing the search and recommendation facility, data integration, and data sourcing.
+            Apache Solr was used for fast searches, operating over a highly denormalized dataset generated by a
+            Spring XD instance. As most data was static, heavy caching was employed using a Hazelcast distributed
+            map system.<br />
+            <b>Main achievement</b>: Hazelcast implementation including a bespoke monitoring and administration tool
+            as an alternative to the expensive offering from the Hazelcast manufacturer.<br />
+            <b>Technologies</b>: Grails for the website, Apache SolrCloud for fast searching, Spring XD for data
+            integration, Hazelcast for caching and distributed objects, Docker as a runtime container, and MySQL as the
+            database.
+          </section>
+          <section style="margin-bottom: 50px"><b>PWSS</b><i class="offset-1">2010 - 2013</i><b class="offset-1">Motability
+              Operations Plc</b><br />
+            <b>Description</b>: A project to deliver and enhance an application managing the full
+            lifecycle (application for a product, in-life support, and disposal) of powered wheelchair and scooter
+            leasing.<br />
+            <b>Role</b>: Prototyped and developed the main application from inception to release and
+            ongoing operations.<br />
+            <b>Main achievement</b>: Application delivered on time and under budget thanks to adopting the then-new
+            Groovy/Grails framework.<br />
+            <b>Technologies</b>: JBoss/Groovy/Grails/Oracle/HTML for the main application, Spring/Hibernate/MS
+            SQL/WS for a bridge application between the customer-facing application and the backend,
+            Spring/Hibernate/PL-SQL/JMS for the dealer reward system.
+          </section>
+          <section style="margin-bottom: 50px"><b>MDP</b><i class="offset-1">2012</i><b class="offset-1">Motability
+              Operations Plc</b><br />
+            <b>Description</b>: A stand-alone application to calculate and award dealer rewards for adhering
+            to company rules.<br />
+            <b>Role</b>: Designed, developed, and extended the application.<br />
+            <b>Main achievement</b>: Application delivered in 9 months from inception against a fixed
+            deadline, thanks to using Grails and employing vanilla Scrum methodology.<br />
+            <b>Technologies</b>: WebLogic/Grails/PL-SQL/ODI (ETL)/WS/jQuery/JSON
+          </section>
+          <section style="margin-bottom: 50px"><b>Price guide</b><i class="offset-1">2011</i><b class="offset-1">Motability
+              Operations Plc</b><br />
+            <b>Description</b>: A portlet-style application allowing customers to choose their cars online.<br />
+            <b>Role</b>: Data sourcing, system integration, offshore team liaison.<br />
+            <b>Main achievement</b>: By consistently providing feedback to the management team, helped prevent a
+            failure by identifying dishonest practices of third-party providers.<br />
+            <b>Technologies</b>: Tomcat/MS-SQL/SOA/PL-SQL
+          </section>
+          <section style="margin-bottom: 50px"><b>LES</b><i class="offset-1">2008 - 2011</i><b class="offset-1">Motability
+              Operations Plc</b><br />
+            <b>Description</b>: An application allowing the pricing team to simulate the life of a vehicle (asset price,
+            advance payment, rentals, taxes, mandatory payments, depreciation, and more) to produce correct
+            prices (initial payments, weekly rentals, and more).<br />
+            <b>Role</b>: Enhanced the application and later replaced the calculation engine.<br />
+            <b>Main achievement</b>: Replaced the calculation engine while ensuring continuity and consistency of
+            pricing.<br />
+            <b>Technologies</b>: JBoss/MS-SQL/Struts/XML/jQuery
+          </section>
+          <section style="margin-bottom: 50px"><b>OLA</b><i class="offset-1">2006 - 2008</i><b class="offset-1">Motability
+              Operations Plc</b><br />
+            <b>Description</b>: One of the core applications allowing dealers to apply for cars from Motability.<br />
+            <b>Role</b>: Enhanced the application, adding various functionalities such as a document library
+            and driving licence restrictions.<br />
+            <b>Main achievement</b>: Although not the largest in scope, the document library proved to be a
+            success, enabling the business team to work more closely with dealers.<br />
+            <b>Technologies</b>: JBoss/MS-SQL/Struts/JMS
+
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- Section Touch -->
+  <section class="section-touch section">
+    <div class="container-wrapper">
+      <div class="container">
+
+        <div class="row">
+          <div class="col-md-8 push-md-2">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Keep in Touch</h2>
+            </header>
+
+          </div>
+        </div>
+
+        <div class="row text-center icons">
+          <div class="col-md-3">
+            <span class="pe-7s-phone pe-2x icon"></span>
+            <p><a href="tel:+420724658123">+420 724 658 123</a></p>
+          </div>
+          <div class="col-md-3">
+            <span class="pe-7s-link pe-2x icon"></span>
+            <p><a href="https://me.ondralinek.cz/">me.ondralinek.cz</a></p>
+          </div>
+          <div class="col-md-3">
+            <span class="pe-7s-mail pe-2x icon"></span>
+            <p>me@ondralinek.cz</p>
+          </div>
+          <div class="col-md-3">
+            <span class="pe-7s-diskette pe-2x icon"></span>
+            <p><a href="https://www.github.com/defectus">github.com/defectus</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Section Contact -->
+  <section class="section-contact section section-focus">
+
+    <div class="section-header-wrapper">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 push-md-3">
+
+            <header class="section-header text-center">
+              <h2 class="section-title text-upper">Contact</h2>
+            </header>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row section-description">
+        <div class="col-md-12 text-center">
+          <p>Embedded with a team, need a product owner who can still read the code, or just want to compare notes
+            on agents? Fill in the form below.</p>
+        </div>
+      </div>
+    </div>
+
+    <form action="https://formspree.io/me@ondralinek.cz" method="POST" class="contact-form" id="contact_form">
+      <div class="container">
+        <div class="row ">
+          <div class="col-md-4 col-md-2 push-md-2">
+            <input name="name" placeholder="Name" type="text">
+          </div>
+          <div class="col-md-4 col-md-2 push-md-2">
+            <input name="email" placeholder="Email" type="text">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 col-md-2 push-md-2">
+            <input name="subject" placeholder="Subject" type="text">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 col-md-2 push-md-2">
+            <textarea name="message" rows="8" placeholder="Message..." cols="80"></textarea>
+          </div>
+        </div>
+        <div class="row text-center">
+          <button type="submit" value="Submit" form="contact_form"><span class="pe-7s-paper-plane"></span> Send</button>
+        </div>
+      </div>
+    </form>
+
+  </section>
+
+
+  <!-- Site Footer -->
   <footer class="site-footer">
-    <div class="spec-container site-footer__inner">
-      <span>ONDRALINEK.CZ — ALL RIGHTS RESERVED &copy; 1994–2026 // ESTABLISHED IN CZECH REPUBLIC</span>
-      <span>VALID SEMANTIC HTML / CSS // ZERO TRACKING</span>
+
+    <div class="large">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 push-lg-4 push-md-3 text-center">
+            <a href="https://docs.google.com/document/d/1_SCVtqhN8gTF_pWQcCLiE3wRBqcnWXcwPj_W5kF83vw/edit?usp=sharing" class="button-cta">Download CV</a>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <div class="small">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center">
+            <p>Copyright &copy; 2026 | Ondra Linek</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </footer>
-  <script type="application/json" id="site-manifest">{"site":{"domain":"ONDRALINEK.CZ","hostname":"ondralinek.cz","subtitle":"ENGINEERING & INFRASTRUCTURE","coordinates":"49°13'N, 15°52'E // CZECH REPUBLIC","revision":"2026.12","timezone":"CET","build":"STATIC-SPEC","security":"TLS 1.3","status":"OPERATIONAL","coffee":"NOMINAL","established":"1994–2026"},"identity":{"name":"Ondřej Línek","shortName":"Ondra Linek","role":"Senior Backend & Security Engineer / Forward Deployed Engineer","entity":"OSVČ (Independent Contractor, Czech Republic — EU/EEA eligible)","location":"Czech Republic (49°13'N, 15°52'E, CET)","email":"me@ondralinek.cz","phone":"+420 724 658 123","github":"https://github.com/defectus","cvUrl":"https://docs.google.com/document/d/1_SCVtqhN8gTF_pWQcCLiE3wRBqcnWXcwPj_W5kF83vw/edit?usp=sharing","pgp":{"fingerprint":"AC80 B594 7028 B7E2","keyUrl":"https://me.ondralinek.cz/pgp.asc","note":"Ed25519 / Passkey-backed identity. Verify fingerprint out-of-band before trusting."},"wit":"Nearly 30 years in production; still suspicious of anything that requires a 400 MB runtime to print 'hello'."},"stack":{"languages":["Go","SQL (PostgreSQL / SQLite)","Python","Shell / POSIX"],"infrastructure":["Debian Linux","ARM64 VPS (Hetzner Cloud)","Docker","Kubernetes","nginx"],"security":["TLS 1.3","Hybrid Post-Quantum Key Exchange","Ed25519","Passkeys (WebAuthn)","PGP"],"messaging":["gRPC","REST / OpenAPI","Kafka"]},"services":[{"ref":"01","id":"ai","domain":"ai.ondralinek.cz","url":"https://ai.ondralinek.cz/","external":true,"status":"ACTIVE","statusTone":"active","stack":"Go • LLM Integration • Systems Analysis","description":"Technical essays, architecture reviews, and engineering analysis of AI in software development.","linkLabel":"VISIT SITE"},{"ref":"02","id":"kcna","domain":"kcna.ondralinek.cz","url":"https://kcna.ondralinek.cz/","external":true,"status":"ARCHIVAL","statusTone":"archival","stack":"DPRK Research • Primary Sources","description":"Long-term independent research, factual analysis, and historical propaganda archive.","linkLabel":"VISIT SITE"},{"ref":"03","id":"dp","domain":"dp.ondralinek.cz","url":"https://dp.ondralinek.cz/","external":true,"status":"OPERATIONAL","statusTone":"active","stack":"DropPulse • Go • OAuth2 • VPS Monitor","description":"Automated notification engine and monitoring system for ticket releases and venue events.","linkLabel":"VISIT SITE"},{"ref":"04","id":"dossier","domain":"CV & Consulting","url":"dossier.html","external":false,"status":"AVAILABLE","statusTone":"available","stack":"Senior Go • PostgreSQL • Security","description":"Professional engineering CV, consulting terms, cryptography, and contract engagements.","linkLabel":"VIEW DOSSIER"}],"infrastructureSpecs":[{"code":"01 // HOSTING & PLATFORM","body":"Dedicated ARM64 VPS / Hetzner Cloud / Debian Linux / Containers & Bare Metal"},{"code":"02 // CRYPTO & SECURITY","body":"TLS 1.3 / Hybrid Post-Quantum Key Exchange / Ed25519 / Passkey Auth"},{"code":"03 // ENGINEERING ETHOS","body":"Zero external bloat, self-contained native utilities, deterministic architecture"},{"code":"04 // IDENTITY & ACCESS","body":"Ondřej Línek // Contact: me@ondralinek.cz // PGP: AC80 B594 7028 B7E2"}]}</script>
-  <script src="js/console.js" defer></script>
+
+
+  <!-- Importing Scripts -->
+
+  <!-- jQuery CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+  <!-- If CDN fails than use local jQuery -->
+  <script>window.jQuery || document.write('<script src="js/jquery-3.2.1.min.js"><\/script>')</script>
+
+  <!-- Main JS -->
+  <script src="js/main.js" charset="utf-8"></script>
+
+
 </body>
+
 </html>
