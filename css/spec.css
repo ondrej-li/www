@@ -1,0 +1,1188 @@
+/* ==========================================================================
+   ONDRALINEK.CZ — Precision Engineering Spec Sheet Design System (spec.css)
+   Shared base stylesheet for ondralinek.cz and its subdomains.
+   Zero external dependencies. Pure CSS custom properties & structural grids.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Grid */
+  --bg-canvas: #F4F5F3;
+  --bg-surface: #EAECE9;
+  --bg-elevated: #FFFFFF;
+  --border-grid: #C8CCC7;
+  --border-subtle: #DCDFD9;
+
+  /* Ink & Accent */
+  --ink-primary: #14171A;
+  --ink-secondary: #525860;
+  --accent-primary: #25548A;
+  --accent-hover: #1B3F69;
+  --dot-operational: #22A06B;
+
+  /* Status Pill Tokens */
+  --status-active-fg: #1E4D7B;
+  --status-active-bg: #DCE7F3;
+  --status-archival-fg: #4B525A;
+  --status-archival-bg: #E4E6E8;
+  --status-available-fg: #1D5C3A;
+  --status-available-bg: #DCF0E4;
+
+  /* Scoped Dark Command Output Surface */
+  --term-bg: #16181A;
+  --term-fg: #E2E6EA;
+  --term-prompt: #4ADE80;
+  --term-muted: #8B949E;
+  --term-border: #2C3035;
+
+  /* Typography */
+  --font-sans: Inter, "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container-max: 1160px;
+  --gutter: 24px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 14px;
+  background: var(--ink-primary);
+  color: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Shared Utility Typography */
+.mono {
+  font-family: var(--font-mono);
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.spec-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+/* Centered Structural Container */
+.spec-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.spec-main {
+  flex: 1 0 auto;
+  padding-top: 28px;
+  padding-bottom: 44px;
+}
+
+/* ==========================================================================
+   A. Top Utility Telemetry Bar
+   ========================================================================== */
+.telemetry-bar {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.telemetry-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.telemetry-bar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.telemetry-bar__strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--dot-operational);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   B. Header & Navigation Bar
+   ========================================================================== */
+.site-header {
+  width: 100%;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+}
+
+.site-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.site-brand__title {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.site-brand__title strong {
+  font-weight: 700;
+}
+
+.site-brand__sep {
+  color: var(--ink-secondary);
+  margin: 0 4px;
+}
+
+.site-brand__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.site-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  text-decoration: none;
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background-color: var(--bg-surface);
+  border-bottom-color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   Structural Registration Frame (+ Corner Ticks)
+   ========================================================================== */
+.spec-frame {
+  position: relative;
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-canvas);
+}
+
+.spec-frame::before,
+.spec-frame::after {
+  content: "+";
+  position: absolute;
+  top: -10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-secondary);
+  background-color: var(--bg-canvas);
+  padding: 0 2px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.spec-frame::before {
+  left: -6px;
+}
+
+.spec-frame::after {
+  right: -6px;
+}
+
+/* ==========================================================================
+   C. Asymmetric Hero Section (60% / 40% Split)
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-canvas);
+}
+
+.hero-copy {
+  position: relative;
+  padding: 44px 40px;
+  border-right: 1px solid var(--border-grid);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Subtle architectural corner L-ticks inside hero copy */
+.hero-copy__tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.hero-copy__tick--tl {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid var(--border-grid);
+  border-left: 1px solid var(--border-grid);
+}
+
+.hero-copy__tick--tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+}
+
+.hero-copy__tick--bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1px solid var(--border-grid);
+  border-left: 1px solid var(--border-grid);
+}
+
+.hero-copy__tick--br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.5vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.hero-summary {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.hero-summary + .hero-summary {
+  margin-top: 12px;
+}
+
+/* Right Column: System Topology Schematic */
+.hero-schematic {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+}
+
+.hero-schematic__header {
+  padding: 10px 16px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.hero-schematic__canvas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: var(--bg-elevated);
+}
+
+.hero-schematic__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+}
+
+.hero-schematic__caption {
+  padding: 9px 16px;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   D. Inline Interactive Command Bar & Collapsible Output Drawer
+   ========================================================================== */
+.console-section {
+  margin-top: 20px;
+}
+
+.console-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 14px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.console-bar:focus-within {
+  border-color: var(--accent-primary);
+}
+
+.console-bar__prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.console-bar__bracket {
+  color: var(--accent-primary);
+}
+
+.console-bar__input {
+  flex: 1 1 200px;
+  min-width: 120px;
+  height: 34px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.console-bar__input::placeholder {
+  color: var(--ink-secondary);
+}
+
+.console-bar__input:focus {
+  outline: none;
+}
+
+.console-bar__pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.console-pill {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.console-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+}
+
+/* Scoped Dark Command Output Drawer */
+.console-output {
+  background-color: var(--term-bg);
+  color: var(--term-fg);
+  border: 1px solid var(--term-border);
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.console-output[hidden] {
+  display: none;
+}
+
+.console-output__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--term-border);
+  color: var(--term-muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.console-output__dismiss {
+  appearance: none;
+  border: 1px solid var(--term-border);
+  background: transparent;
+  color: var(--term-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.console-output__dismiss:hover {
+  color: var(--term-fg);
+  border-color: var(--term-muted);
+}
+
+.console-output__body {
+  margin: 0;
+  padding: 14px 16px;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console-entry + .console-entry {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--term-border);
+}
+
+.console-entry__cmd {
+  color: var(--term-prompt);
+  margin-bottom: 4px;
+}
+
+.console-entry__res {
+  color: var(--term-fg);
+}
+
+.console-noscript {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--border-grid);
+  border-top: 0;
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Section Bar (Shared for Directory, Infrastructure, Dossier Sections)
+   ========================================================================== */
+.spec-section {
+  margin-top: 24px;
+}
+
+.spec-section__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.spec-section__bar-meta {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   E. Directory Table (6-Column Bordered Spec Table)
+   ========================================================================== */
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-grid);
+  border-top: 0;
+  background-color: var(--bg-canvas);
+}
+
+.directory-table th,
+.directory-table td {
+  padding: 16px 16px;
+  border: 1px solid var(--border-grid);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.directory-table thead th {
+  background-color: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.directory-table tbody tr {
+  background-color: var(--bg-canvas);
+}
+
+.directory-table tbody tr:hover {
+  background-color: var(--bg-elevated);
+}
+
+.col-ref {
+  width: 56px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.col-domain {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.col-status {
+  white-space: nowrap;
+}
+
+.col-stack {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  min-width: 185px;
+}
+
+.col-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.col-link {
+  white-space: nowrap;
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.status-pill--active {
+  color: var(--status-active-fg);
+  background-color: var(--status-active-bg);
+  border-color: #B9CFE6;
+}
+
+.status-pill--archival {
+  color: var(--status-archival-fg);
+  background-color: var(--status-archival-bg);
+  border-color: #CFD3D7;
+}
+
+.status-pill--available {
+  color: var(--status-available-fg);
+  background-color: var(--status-available-bg);
+  border-color: #B4DFC6;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.icon-ext {
+  display: inline-block;
+  vertical-align: -1px;
+  flex-shrink: 0;
+}
+
+.action-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   F. Infrastructure Specifications & Compliance (2x2 Grid)
+   ========================================================================== */
+.spec-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-grid);
+  background-color: var(--bg-canvas);
+}
+
+.spec-cell {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+}
+
+.spec-cell:nth-child(2n) {
+  border-right: 0;
+}
+
+.spec-cell:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.spec-cell__heading {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.spec-cell__body {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Dossier / Subpage Components (Reusable by Subdomains & dossier.html)
+   ========================================================================== */
+.dossier-header {
+  padding: 32px 36px;
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-canvas);
+}
+
+.dossier-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.dossier-body {
+  padding: 24px 28px;
+  border: 1px solid var(--border-grid);
+  border-top: 0;
+  background-color: var(--bg-canvas);
+}
+
+.dossier-body p {
+  margin: 0 0 12px;
+  max-width: 74ch;
+  color: var(--ink-primary);
+}
+
+.dossier-body p:last-child {
+  margin-bottom: 0;
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-left: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+  border-bottom: 1px solid var(--border-grid);
+}
+
+.spec-list__item {
+  padding: 20px 22px;
+  border-right: 1px solid var(--border-grid);
+}
+
+.spec-list__item:last-child {
+  border-right: 0;
+}
+
+.spec-list__title {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.spec-list__text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.timeline-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-grid);
+  border-top: 0;
+}
+
+.timeline-table th,
+.timeline-table td {
+  padding: 14px 16px;
+  border: 1px solid var(--border-grid);
+  text-align: left;
+  vertical-align: top;
+}
+
+.timeline-table thead th {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  background-color: var(--bg-canvas);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.timeline-org {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.spec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--accent-primary);
+  background-color: var(--bg-elevated);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.spec-btn:hover {
+  background-color: var(--accent-primary);
+  color: var(--bg-elevated);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   G. Footer Strip
+   ========================================================================== */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-grid);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Responsive Rules (Tablet & Mobile <= 768px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-grid);
+    padding: 32px 24px;
+  }
+
+  .site-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .site-nav {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .site-nav__link {
+    padding: 10px 12px;
+  }
+
+  .spec-list {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-list__item {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-grid);
+  }
+
+  .spec-list__item:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 14px;
+  }
+
+  .spec-main {
+    padding-top: 18px;
+    padding-bottom: 28px;
+  }
+
+  .telemetry-bar__inner {
+    font-size: 10.5px;
+    gap: 6px 12px;
+  }
+
+  .telemetry-bar__group {
+    white-space: normal;
+  }
+
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    overflow-x: visible;
+  }
+
+  .site-nav__link {
+    justify-content: flex-start;
+    padding: 9px 10px;
+    font-size: 11px;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .site-nav__link:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .site-nav__link[aria-current="page"] {
+    border-bottom: 2px solid var(--accent-primary);
+  }
+
+  .hero-copy {
+    padding: 24px 18px;
+  }
+
+  .console-bar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .console-bar__input {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  .console-bar__pills {
+    width: 100%;
+    justify-content: flex-start;
+    order: 3;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Responsive Directory Table -> Stacked Vertical Spec Cards */
+  .directory-table,
+  .directory-table tbody,
+  .directory-table tr,
+  .directory-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .directory-table {
+    border: 0;
+  }
+
+  .directory-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .directory-table tbody tr {
+    border: 1px solid var(--border-grid);
+    border-top: 0;
+    padding: 12px 14px;
+    background-color: var(--bg-canvas);
+  }
+
+  .directory-table tbody tr + tr {
+    margin-top: 10px;
+    border-top: 1px solid var(--border-grid);
+  }
+
+  .directory-table td {
+    border: 0;
+    padding: 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    white-space: normal;
+    min-width: 0;
+  }
+
+  .directory-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  /* Responsive Timeline Table on Dossier */
+  .timeline-table,
+  .timeline-table tbody,
+  .timeline-table tr,
+  .timeline-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .timeline-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .timeline-table tbody tr {
+    border-bottom: 1px solid var(--border-grid);
+    padding: 12px 14px;
+  }
+
+  .timeline-table td {
+    border: 0;
+    padding: 4px 0;
+    white-space: normal;
+  }
+
+  .timeline-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  /* 2x2 Infrastructure Grid -> 1 column */
+  .spec-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-grid);
+  }
+
+  .spec-cell:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border-grid);
+  }
+
+  .spec-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .dossier-header,
+  .dossier-body {
+    padding: 20px 16px;
+  }
+}

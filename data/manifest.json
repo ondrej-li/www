@@ -1,0 +1,106 @@
+{
+  "site": {
+    "domain": "ONDRALINEK.CZ",
+    "hostname": "ondralinek.cz",
+    "subtitle": "ENGINEERING & INFRASTRUCTURE",
+    "coordinates": "49°13'N, 15°52'E // CZECH REPUBLIC",
+    "revision": "2026.12",
+    "timezone": "CET",
+    "build": "STATIC-SPEC",
+    "security": "TLS 1.3",
+    "status": "OPERATIONAL",
+    "coffee": "NOMINAL",
+    "established": "1994–2026"
+  },
+  "identity": {
+    "name": "Ondřej Línek",
+    "shortName": "Ondra Linek",
+    "role": "Senior Backend & Security Engineer / Forward Deployed Engineer",
+    "entity": "OSVČ (Independent Contractor, Czech Republic — EU/EEA eligible)",
+    "location": "Czech Republic (49°13'N, 15°52'E, CET)",
+    "email": "me@ondralinek.cz",
+    "phone": "+420 724 658 123",
+    "github": "https://github.com/defectus",
+    "cvUrl": "https://docs.google.com/document/d/1_SCVtqhN8gTF_pWQcCLiE3wRBqcnWXcwPj_W5kF83vw/edit?usp=sharing",
+    "pgp": {
+      "fingerprint": "AC80 B594 7028 B7E2",
+      "keyUrl": "https://me.ondralinek.cz/pgp.asc",
+      "note": "Ed25519 / Passkey-backed identity. Verify fingerprint out-of-band before trusting."
+    },
+    "wit": "Nearly 30 years in production; still suspicious of anything that requires a 400 MB runtime to print 'hello'."
+  },
+  "stack": {
+    "languages": ["Go", "SQL (PostgreSQL / SQLite)", "Python", "Shell / POSIX"],
+    "infrastructure": ["Debian Linux", "ARM64 VPS (Hetzner Cloud)", "Docker", "Kubernetes", "nginx"],
+    "security": ["TLS 1.3", "Hybrid Post-Quantum Key Exchange", "Ed25519", "Passkeys (WebAuthn)", "PGP"],
+    "messaging": ["gRPC", "REST / OpenAPI", "Kafka"]
+  },
+  "services": [
+    {
+      "ref": "01",
+      "id": "ai",
+      "domain": "ai.ondralinek.cz",
+      "url": "https://ai.ondralinek.cz/",
+      "external": true,
+      "status": "ACTIVE",
+      "statusTone": "active",
+      "stack": "Go • LLM Integration • Systems Analysis",
+      "description": "Technical essays, architecture reviews, and engineering analysis of AI in software development.",
+      "linkLabel": "VISIT SITE"
+    },
+    {
+      "ref": "02",
+      "id": "kcna",
+      "domain": "kcna.ondralinek.cz",
+      "url": "https://kcna.ondralinek.cz/",
+      "external": true,
+      "status": "ARCHIVAL",
+      "statusTone": "archival",
+      "stack": "DPRK Research • Primary Sources",
+      "description": "Long-term independent research, factual analysis, and historical propaganda archive.",
+      "linkLabel": "VISIT SITE"
+    },
+    {
+      "ref": "03",
+      "id": "dp",
+      "domain": "dp.ondralinek.cz",
+      "url": "https://dp.ondralinek.cz/",
+      "external": true,
+      "status": "OPERATIONAL",
+      "statusTone": "active",
+      "stack": "DropPulse • Go • OAuth2 • VPS Monitor",
+      "description": "Automated notification engine and monitoring system for ticket releases and venue events.",
+      "linkLabel": "VISIT SITE"
+    },
+    {
+      "ref": "04",
+      "id": "dossier",
+      "domain": "CV & Consulting",
+      "url": "dossier.html",
+      "external": false,
+      "status": "AVAILABLE",
+      "statusTone": "available",
+      "stack": "Senior Go • PostgreSQL • Security",
+      "description": "Professional engineering CV, consulting terms, cryptography, and contract engagements.",
+      "linkLabel": "VIEW DOSSIER"
+    }
+  ],
+  "infrastructureSpecs": [
+    {
+      "code": "01 // HOSTING & PLATFORM",
+      "body": "Dedicated ARM64 VPS / Hetzner Cloud / Debian Linux / Containers & Bare Metal"
+    },
+    {
+      "code": "02 // CRYPTO & SECURITY",
+      "body": "TLS 1.3 / Hybrid Post-Quantum Key Exchange / Ed25519 / Passkey Auth"
+    },
+    {
+      "code": "03 // ENGINEERING ETHOS",
+      "body": "Zero external bloat, self-contained native utilities, deterministic architecture"
+    },
+    {
+      "code": "04 // IDENTITY & ACCESS",
+      "body": "Ondřej Línek // Contact: me@ondralinek.cz // PGP: AC80 B594 7028 B7E2"
+    }
+  ]
+}

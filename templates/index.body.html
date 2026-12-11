@@ -1,0 +1,200 @@
+      <!-- C. Asymmetric Hero Section (60% / 40% Split) -->
+      <section class="spec-frame" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-copy__tick hero-copy__tick--tl" aria-hidden="true"></span>
+            <span class="hero-copy__tick hero-copy__tick--tr" aria-hidden="true"></span>
+            <span class="hero-copy__tick hero-copy__tick--bl" aria-hidden="true"></span>
+            <span class="hero-copy__tick hero-copy__tick--br" aria-hidden="true"></span>
+            <h1 id="hero-heading" class="hero-title">Backend &amp; Security Engineering — Built for longevity, not hype cycles.</h1>
+            <p class="hero-summary">
+              Nearly 30 years of production systems engineering across banking, cloud infrastructure, and cybersecurity — working where product ownership, delivery, and code meet.
+            </p>
+            <p class="hero-summary">
+              Specializing in Go backend services, PostgreSQL schema architecture, applied cryptography, and resilient self-hosted Linux infrastructure.
+            </p>
+          </div>
+
+          <aside class="hero-schematic" aria-label="System topology and component deployment">
+            <div class="hero-schematic__header">SYS.01 // SYSTEM TOPOLOGY &amp; COMPONENT DEPLOYMENT</div>
+            <div class="hero-schematic__canvas">
+              <svg class="hero-schematic__svg" viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="schematic-title schematic-desc">
+                <title id="schematic-title">System Topology &amp; Component Deployment</title>
+                <desc id="schematic-desc">Architecture schematic showing Network Edge with TLS 1.3 feeding Go API and Web Services, connected to PostgreSQL and SQLite Storage and Passkeys and PGP Identity.</desc>
+                <defs>
+                  <marker id="arrow-spec" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#14171A"/>
+                  </marker>
+                  <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 7 4 L 0 7 z" fill="#25548A"/>
+                  </marker>
+                </defs>
+
+                <!-- Blueprint Registration Grid -->
+                <g stroke="#E6E8E4" stroke-width="0.75">
+                  <line x1="20" y1="20" x2="420" y2="20"/>
+                  <line x1="20" y1="70" x2="420" y2="70"/>
+                  <line x1="20" y1="125" x2="420" y2="125"/>
+                  <line x1="20" y1="180" x2="420" y2="180"/>
+                  <line x1="20" y1="230" x2="420" y2="230"/>
+                  <line x1="20" y1="20" x2="20" y2="230"/>
+                  <line x1="120" y1="20" x2="120" y2="230"/>
+                  <line x1="220" y1="20" x2="220" y2="230"/>
+                  <line x1="320" y1="20" x2="320" y2="230"/>
+                  <line x1="420" y1="20" x2="420" y2="230"/>
+                </g>
+
+                <!-- Corner Registration Ticks -->
+                <g stroke="#C8CCC7" stroke-width="1" fill="none">
+                  <path d="M 12 20 L 12 12 L 20 12"/>
+                  <path d="M 420 12 L 428 12 L 428 20"/>
+                  <path d="M 12 230 L 12 238 L 20 238"/>
+                  <path d="M 420 238 L 428 238 L 428 230"/>
+                </g>
+
+                <!-- Connection Lines -->
+                <!-- Edge -> API -->
+                <line x1="118" y1="125" x2="152" y2="125" stroke="#14171A" stroke-width="1" marker-end="url(#arrow-spec)"/>
+                <!-- API -> Storage (top right) -->
+                <path d="M 268 106 L 288 106 L 288 64 L 306 64" fill="none" stroke="#14171A" stroke-width="1" marker-end="url(#arrow-spec)"/>
+                <!-- API -> Identity (bottom right) -->
+                <path d="M 268 144 L 288 144 L 288 186 L 306 186" fill="none" stroke="#25548A" stroke-width="1" marker-end="url(#arrow-accent)"/>
+                <!-- Storage <-> Identity dashed verification -->
+                <line x1="366" y1="98" x2="366" y2="150" stroke="#525860" stroke-width="1" stroke-dasharray="3 3" marker-start="url(#arrow-spec)" marker-end="url(#arrow-spec)"/>
+
+                <!-- Node 1: Network Edge -->
+                <g transform="translate(22, 89)">
+                  <rect x="0" y="0" width="96" height="72" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
+                  <rect x="0" y="0" width="96" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
+                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">01 // EDGE</text>
+                  <!-- Minimal network glyph -->
+                  <circle cx="24" cy="36" r="3" fill="none" stroke="#25548A" stroke-width="1"/>
+                  <circle cx="48" cy="36" r="3" fill="none" stroke="#14171A" stroke-width="1"/>
+                  <circle cx="72" cy="36" r="3" fill="none" stroke="#14171A" stroke-width="1"/>
+                  <line x1="27" y1="36" x2="45" y2="36" stroke="#14171A" stroke-width="1"/>
+                  <line x1="51" y1="36" x2="69" y2="36" stroke="#14171A" stroke-width="1"/>
+                  <text x="48" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">NETWORK EDGE</text>
+                  <text x="48" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#25548A">TLS 1.3 • NGINX</text>
+                </g>
+
+                <!-- Node 2: API / Web Services -->
+                <g transform="translate(154, 83)">
+                  <rect x="0" y="0" width="114" height="84" fill="#FFFFFF" stroke="#14171A" stroke-width="1"/>
+                  <rect x="0" y="0" width="114" height="18" fill="#DCE7F3" stroke="#14171A" stroke-width="1"/>
+                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#1E4D7B">02 // RUNTIME</text>
+                  <!-- Server rack bars -->
+                  <rect x="18" y="27" width="78" height="10" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
+                  <circle cx="88" cy="32" r="1.8" fill="#22A06B"/>
+                  <line x1="24" y1="32" x2="54" y2="32" stroke="#525860" stroke-width="1"/>
+                  <rect x="18" y="40" width="78" height="10" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
+                  <circle cx="88" cy="45" r="1.8" fill="#25548A"/>
+                  <line x1="24" y1="45" x2="62" y2="45" stroke="#525860" stroke-width="1"/>
+                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">API / WEB SERVICES</text>
+                  <text x="57" y="76" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#525860">GO • STATIC / HTTP2</text>
+                </g>
+
+                <!-- Node 3: Storage -->
+                <g transform="translate(308, 28)">
+                  <rect x="0" y="0" width="114" height="70" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
+                  <rect x="0" y="0" width="114" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
+                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">03 // STORAGE</text>
+                  <!-- Cylinder icon -->
+                  <ellipse cx="57" cy="27" rx="14" ry="4" fill="#FFFFFF" stroke="#14171A" stroke-width="1"/>
+                  <path d="M 43 27 L 43 39 A 14 4 0 0 0 71 39 L 71 27" fill="none" stroke="#14171A" stroke-width="1"/>
+                  <path d="M 43 33 A 14 4 0 0 0 71 33" fill="none" stroke="#525860" stroke-width="0.8"/>
+                  <text x="57" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">STORAGE</text>
+                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#525860">POSTGRESQL / SQLITE</text>
+                </g>
+
+                <!-- Node 4: Identity -->
+                <g transform="translate(308, 152)">
+                  <rect x="0" y="0" width="114" height="70" fill="#F4F5F3" stroke="#14171A" stroke-width="1"/>
+                  <rect x="0" y="0" width="114" height="17" fill="#EAECE9" stroke="#14171A" stroke-width="1"/>
+                  <text x="6" y="12" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#525860">04 // IDENTITY</text>
+                  <!-- Shield / Lock icon -->
+                  <rect x="50" y="29" width="14" height="11" fill="#FFFFFF" stroke="#25548A" stroke-width="1"/>
+                  <path d="M 53 29 L 53 26 A 4 4 0 0 1 61 26 L 61 29" fill="none" stroke="#25548A" stroke-width="1"/>
+                  <circle cx="57" cy="34.5" r="1.2" fill="#25548A"/>
+                  <text x="57" y="53" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#14171A">IDENTITY</text>
+                  <text x="57" y="64" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7.5" fill="#25548A">PASSKEYS / PGP</text>
+                </g>
+
+                <!-- Telemetry Annotation -->
+                <text x="22" y="220" font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace" font-size="7" fill="#525860">FIG. 01 — ZERO-DEPENDENCY EDGE TOPOLOGY</text>
+              </svg>
+            </div>
+            <div class="hero-schematic__caption">ARCH: LINUX / ARM64 • GO • POSTGRESQL • TLS 1.3</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- D. Inline Interactive Command Bar -->
+      <section class="console-section" aria-label="Interactive command bar">
+        <form id="console-form" class="console-bar" autocomplete="off">
+          <label for="console-input" class="console-bar__prompt">
+            <span class="console-bar__bracket">[ &gt; ]</span>
+            <span>ondra@ondralinek.cz:~$</span>
+          </label>
+          <input
+            id="console-input"
+            class="console-bar__input"
+            type="text"
+            aria-label="Command prompt"
+            placeholder="help  [Press / to query or click a pill]"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false">
+          <div class="console-bar__pills" aria-label="Quick commands">
+            <button type="button" class="console-pill" data-cmd="whoami">&bull; whoami</button>
+            <button type="button" class="console-pill" data-cmd="pgp --fingerprint">&bull; pgp --fingerprint</button>
+            <button type="button" class="console-pill" data-cmd="status --all">&bull; status --all</button>
+            <button type="button" class="console-pill" data-cmd="cv --summary">&bull; cv --summary</button>
+          </div>
+        </form>
+
+        <div id="console-output" class="console-output" role="log" aria-live="polite" hidden>
+          <div class="console-output__header">
+            <span>OUTPUT // [ESC or 'clear' to dismiss]</span>
+            <button type="button" id="console-dismiss" class="console-output__dismiss">[ DISMISS ]</button>
+          </div>
+          <div id="console-log" class="console-output__body"></div>
+        </div>
+
+        <noscript>
+          <p class="console-noscript">Interactive command bar requires JavaScript. All directory links, specifications, and the engineering dossier below render natively without scripts.</p>
+        </noscript>
+      </section>
+
+      <!-- E. Directory Table -->
+      <section id="directory" class="spec-section" aria-labelledby="directory-heading">
+        <div class="spec-section__bar">
+          <span id="directory-heading">DIRECTORY // REGISTERED SERVICES &amp; SITES</span>
+          <span class="spec-section__bar-meta">[REV {{SITE_REV}}]</span>
+        </div>
+        <table class="directory-table">
+          <thead>
+            <tr>
+              <th scope="col">REF</th>
+              <th scope="col">RESOURCE / DOMAIN</th>
+              <th scope="col">STATUS</th>
+              <th scope="col">CORE STACK / TAGS</th>
+              <th scope="col">DESCRIPTION</th>
+              <th scope="col">LINK</th>
+            </tr>
+          </thead>
+          <tbody>
+{{DIRECTORY_ROWS}}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- F. Infrastructure Specifications & Compliance (2x2 Grid) -->
+      <section id="infrastructure" class="spec-section" aria-labelledby="infra-heading">
+        <div class="spec-section__bar">
+          <span id="infra-heading">INFRASTRUCTURE SPECIFICATIONS &amp; COMPLIANCE</span>
+          <span class="spec-section__bar-meta">[SPEC-02]</span>
+        </div>
+        <div class="spec-grid-2x2">
+{{INFRA_CELLS}}
+        </div>
+      </section>
